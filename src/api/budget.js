@@ -6,7 +6,7 @@ import request from '@/utils/request'
  */
 export function getBudgetList(params) {
     return request({
-        url: '/api/budget/list',
+        url: '/budget/list',
         method: 'get',
         params
     })
@@ -19,7 +19,7 @@ export function aiExtractContract(file) {
     const formData = new FormData()
     formData.append('file', file)
     return request({
-        url: '/api/budget/ai/extract',
+        url: '/budget/ai/extract',
         method: 'post',
         data: formData,
         headers: {
@@ -33,7 +33,7 @@ export function aiExtractContract(file) {
  */
 export function submitInvoice(data) {
     return request({
-        url: '/api/budget/submit',
+        url: '/budget/submit',
         method: 'post',
         data
     })
@@ -44,7 +44,7 @@ export function submitInvoice(data) {
  */
 export function deleteInvoice(id) {
     return request({
-        url: `/api/budget/delete/${id}`,
+        url: `/budget/delete/${id}`,
         method: 'delete'
     })
 }
