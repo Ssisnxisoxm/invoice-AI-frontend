@@ -6,6 +6,8 @@ import { ElMessage } from 'element-plus'
 import settings from '@/setting'
 const host = settings.host
 
+console.log('🔴 request.js 加载，host =', host)
+
 // 创建 axios 实例，baseURL 就是用 settings.js 里的 host
 const request = axios.create({
     baseURL: host,   // 这里就相当于写死了 'http://localhost:8080'
@@ -17,29 +19,30 @@ const request = axios.create({
 
 // 请求拦截器
 request.interceptors.request.use(
-    config => config,
-    error => Promise.reject(error)
+    config => {
+        console.log('🔴🔴🔴 axios 请求拦截器:', config.method.toUpperCase(), config.baseURL + config.url)
+        console.log('  - 请求头:', config.headers)
+        console.log('  - 数据:', config.data)
+        return config
+    },
+    error => {
+        console.error('❌ 请求拦截器错误:', error)
+        return Promise.reject(error)
+    }
 )
 
 // 响应拦截器
 request.interceptors.response.use(
     response => {
-        // 如果后端直接返回数据，不是 {code,data} 这种结构
-        // 就直接 return response.data
+        console.log('✅ axios 响应:', response.status, response.config.url)
+        console.log('  - 数据:', response.data)
         return response.data
     },
     error => {
+        console.error('❌ axios 响应错误:', error)
         if (error.response) {
-            const status = error.response.status
-            if (status === 404) {
-                ElMessage.error('接口不存在')
-            } else if (status === 500) {
-                ElMessage.error('服务器错误')
-            } else {
-                ElMessage.error(error.response.data?.message || '请求失败')
-            }
-        } else {
-            ElMessage.error('网络异常，请检查连接')
+            console.error('  - 状态码:', error.response.status)
+            console.error('  - 数据:', error.response.data)
         }
         return Promise.reject(error)
     }

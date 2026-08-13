@@ -13,7 +13,9 @@
   "dependencies": {
     "axios": "^1.18.1",
     "element-plus": "^2.14.3",
-    "vue": "^3.5.40"
+    "jszip": "^3.10.1",
+    "vue": "^3.5.40",
+    "vue-virtual-scroller": "^3.0.4"
   },
   "devDependencies": {
     "@tsconfig/node24": "^24.0.4",
